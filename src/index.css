@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+
+  --color-dark-bg: #0a0a0a;
+  --color-card-bg: #121212;
+  --color-accent-primary: #fafafa;
+  --color-accent-secondary: #a1a1aa;
+}
+
+@layer utilities {
+  .glass-nav {
+    @apply bg-dark-bg/80 backdrop-blur-md border-b border-white/5;
+  }
+
+  .glass-card {
+    @apply bg-card-bg border border-white/5 hover:border-white/10 transition-colors duration-300;
+  }
+
+  .text-gradient-subtle {
+    @apply bg-clip-text text-transparent bg-linear-to-b from-white to-white/60;
+  }
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-dark-bg text-accent-primary font-sans antialiased selection:bg-white/20;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
+}
